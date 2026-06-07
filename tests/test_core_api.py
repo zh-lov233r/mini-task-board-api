@@ -35,6 +35,13 @@ def test_create_task() -> None:
     }
 
 
+def test_create_task_preserves_valid_title_whitespace() -> None:
+    response = client.post("/tasks", json={"title": "  Ship demo  "})
+
+    assert response.status_code == 201
+    assert response.json()["title"] == "  Ship demo  "
+
+
 def test_get_task() -> None:
     created = client.post("/tasks", json={"title": "Read task"}).json()
 
