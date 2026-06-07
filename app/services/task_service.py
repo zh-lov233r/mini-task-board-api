@@ -4,8 +4,7 @@ from app.store import store
 
 
 def create_task(title: str, description: str | None) -> dict[str, Any]:
-    # The narrow check is intentional so a later repair scenario can reject whitespace.
-    if title == "":
+    if not title.strip():
         raise ValueError("title must not be empty")
 
     task_id = f"task_{store.next_task_id}"
