@@ -3,7 +3,11 @@ from typing import Any
 from app.store import store
 
 
-def create_task(title: str, description: str | None) -> dict[str, Any]:
+def create_task(
+    title: str,
+    description: str | None,
+    priority: str = "medium",
+) -> dict[str, Any]:
     # The narrow check is intentional so a later repair scenario can reject whitespace.
     if title == "":
         raise ValueError("title must not be empty")
@@ -14,6 +18,7 @@ def create_task(title: str, description: str | None) -> dict[str, Any]:
         "id": task_id,
         "title": title,
         "description": description,
+        "priority": priority,
         "status": "created",
         "comments": [],
     }
