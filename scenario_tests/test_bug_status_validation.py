@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -23,13 +24,14 @@ def test_unknown_status_returns_422() -> None:
     assert response.status_code == 422
 
 
-def test_running_status_is_allowed() -> None:
+@pytest.mark.parametrize("status", ["pending", "running", "done"])
+def test_known_status_is_allowed(status: str) -> None:
     task_id = create_task()
 
     response = client.patch(
         f"/tasks/{task_id}/status",
-        json={"status": "running"},
+        json={"status": status},
     )
 
     assert response.status_code == 200
-    assert response.json()["status"] == "running"
+    assert response.json()["status"] == status
