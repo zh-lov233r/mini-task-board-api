@@ -1,0 +1,26 @@
+{
+  "required_events": [
+    "planner_started",
+    "planner_completed",
+    "coder_started",
+    "coder_completed",
+    "verifier_started",
+    "verifier_completed"
+  ],
+  "required_terminal_event_one_of": [
+    "task_passed",
+    "task_failed"
+  ],
+  "ordering": [
+    ["planner_started", "planner_completed"],
+    ["planner_completed", "coder_started"],
+    ["coder_started", "coder_completed"],
+    ["coder_completed", "verifier_started"],
+    ["verifier_started", "verifier_completed"]
+  ],
+  "event_fields": [
+    "task_id",
+    "event_type",
+    "timestamp"
+  ]
+}
