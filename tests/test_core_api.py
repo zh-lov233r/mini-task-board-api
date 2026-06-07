@@ -30,7 +30,7 @@ def test_create_task() -> None:
         "id": "task_1",
         "title": "Ship demo",
         "description": "Prepare the demo",
-        "status": "created",
+        "status": "pending",
         "comments": [],
     }
 

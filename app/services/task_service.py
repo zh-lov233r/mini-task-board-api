@@ -14,7 +14,7 @@ def create_task(title: str, description: str | None) -> dict[str, Any]:
         "id": task_id,
         "title": title,
         "description": description,
-        "status": "created",
+        "status": "pending",
         "comments": [],
     }
     store.tasks[task_id] = task
