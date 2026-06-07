@@ -19,11 +19,13 @@ The API stores data in memory and is intended for local platform testing.
 ```json
 {
   "title": "Prepare release",
-  "description": "Optional description"
+  "description": "Optional description",
+  "priority": "high"
 }
 ```
 
-New tasks currently use `created` as their default status.
+Priority may be `low`, `medium`, or `high`. It defaults to `medium` when
+omitted. New tasks currently use `created` as their default status.
 
 ### Get a task
 

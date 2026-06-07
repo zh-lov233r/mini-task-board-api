@@ -15,7 +15,7 @@ def health() -> dict[str, str]:
 @app.post("/tasks", status_code=status.HTTP_201_CREATED)
 def create_task_endpoint(payload: TaskCreate) -> dict:
     try:
-        return create_task(payload.title, payload.description)
+        return create_task(payload.title, payload.description, payload.priority)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
